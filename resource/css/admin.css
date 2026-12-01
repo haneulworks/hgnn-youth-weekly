@@ -86,8 +86,8 @@
 	font-size: var(--f-xs); font-weight: 600;
 }
 .adm-badge::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: currentColor; }
-.adm-badge.is-github { background: var(--c-ok-bg); color: var(--c-ok); }
-.adm-badge.is-local { background: var(--c-warn-bg); color: var(--c-warn); }
+.adm-badge.is-ok { background: var(--c-ok-bg); color: var(--c-ok); }
+.adm-badge.is-warn { background: var(--c-warn-bg); color: var(--c-warn); }
 .adm-badge.is-error { background: var(--c-danger-bg); color: var(--c-danger); }
 .adm-link {
 	padding: 0; border: 0; background: none; cursor: pointer;

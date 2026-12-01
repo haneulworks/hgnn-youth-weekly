@@ -7,12 +7,9 @@ if (!date) {
   location.href = "./list.html";
 }
 
-// JSON 불러오기
-fetch("../data/weekly.json")
-  .then(res => res.json())
-  .then(data => {
-    const week = data.weeks.find(w => w.date === date);
-
+// DB에서 해당 날짜 주보 불러오기 (db.js)
+fetchWeek(date)
+  .then(week => {
     if (!week) {
       alert("해당 날짜의 주보를 찾을 수 없습니다.");
       return;
@@ -38,7 +35,7 @@ fetch("../data/weekly.json")
     renderNext(week.next);
   })
   .catch(err => {
-    console.error("JSON 불러오기 실패:", err);
+    console.error("주보 불러오기 실패:", err);
   });
 
 

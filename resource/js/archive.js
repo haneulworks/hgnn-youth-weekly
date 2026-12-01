@@ -3,11 +3,10 @@ const btnMore = document.getElementById('btnMore');
 const STEP = 5;
 
 if (archiveList) {
-  fetch('../data/weekly.json')
-    .then(res => res.json())
-    .then(data => {
-      data.weeks
-        .sort((a, b) => new Date(b.date) - new Date(a.date))
+  // 날짜 내림차순으로 받아옴 (db.js)
+  fetchWeekList()
+    .then(weeks => {
+      weeks
         .forEach(w => {
           const li = document.createElement('li');
 
@@ -23,6 +22,9 @@ if (archiveList) {
 
       // ✅ 렌더링 끝난 뒤 더보기 초기화
       initMore();
+    })
+    .catch(err => {
+      console.error('주보 목록 불러오기 실패:', err);
     });
 }
 

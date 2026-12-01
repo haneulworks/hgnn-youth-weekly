@@ -1,16 +1,11 @@
 
-fetch('./data/weekly.json')
-  .then(res => res.json())
-  .then(data => {
-    const weeks = data.weeks;
-
-    // 날짜 내림차순 (최신 → 과거)
-    weeks.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-    // 항상 최신 주보 표시
-    const current = weeks[0];
-
-    renderMain(current);
+// 항상 최신 주보 표시 (db.js)
+fetchLatestWeek()
+  .then(current => {
+    if (current) renderMain(current);
+  })
+  .catch(err => {
+    console.error('주보 불러오기 실패:', err);
   });
 
 function format(dateStr) {
