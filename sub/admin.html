@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>주보 관리 · 향기나는교회 청소년부</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+
+<link rel="stylesheet" href="../resource/css/ux-common.css">
+<link rel="stylesheet" href="../resource/css/style.css">
+<link rel="stylesheet" href="../resource/css/sub.css">
+<link rel="stylesheet" href="../resource/css/admin.css">
+</head>
+
+<body>
+<div id="wrap" class="adm">
+	<header class="adm-head">
+		<a href="../index.html" class="back-btn">←</a>
+		<h1 class="subtit_02">주보 관리</h1>
+	</header>
+
+	<!-- 연결 상태 -->
+	<section class="card adm-conn">
+		<div class="adm-conn-row">
+			<span id="modeBadge" class="adm-badge">확인 중…</span>
+			<button type="button" id="btnToken" class="adm-link">GitHub 연결 설정</button>
+		</div>
+		<p id="modeDesc" class="adm-desc"></p>
+
+		<div id="tokenBox" class="adm-token" hidden>
+			<label class="adm-label" for="tokenInput">GitHub 토큰 (Fine-grained, 이 저장소 Contents 읽기/쓰기)</label>
+			<input type="password" id="tokenInput" class="adm-input" autocomplete="off" placeholder="github_pat_…">
+			<p class="adm-help">
+				토큰은 이 브라우저에만 저장되고 GitHub 외 다른 곳으로 전송되지 않습니다.<br>
+				발급: GitHub → Settings → Developer settings → Fine-grained tokens →
+				Repository access: <b>hgnn-youth-weekly</b> 만 선택 → Permissions: <b>Contents: Read and write</b>
+			</p>
+			<div class="adm-btns">
+				<button type="button" id="btnTokenSave" class="adm-btn adm-btn-primary">저장 후 연결</button>
+				<button type="button" id="btnTokenClear" class="adm-btn">토큰 삭제</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- 목록 -->
+	<section id="listView">
+		<div class="adm-list-head">
+			<h2 class="adm-h2">주보 목록 <span id="listCount" class="adm-count"></span></h2>
+			<button type="button" id="btnNew" class="adm-btn adm-btn-primary">+ 새 주보 등록</button>
+		</div>
+		<ul id="weekList" class="adm-list"></ul>
+		<button type="button" id="btnDownload" class="adm-btn adm-btn-block" hidden>weekly.json 다운로드</button>
+	</section>
+
+	<!-- 등록 / 수정 폼 -->
+	<section id="formView" hidden>
+		<form id="weekForm" class="adm-form" novalidate>
+			<h2 id="formTitle" class="adm-h2">새 주보 등록</h2>
+
+			<fieldset class="card">
+				<legend class="adm-legend">이번 주 설교</legend>
+				<label class="adm-label">예배 날짜 <input type="date" name="date" class="adm-input" required></label>
+				<label class="adm-label">설교 제목 <input type="text" name="title" class="adm-input" required></label>
+				<label class="adm-label">설교자 <input type="text" name="preacher" class="adm-input"></label>
+			</fieldset>
+
+			<fieldset class="card">
+				<legend class="adm-legend">오늘의 말씀</legend>
+				<label class="adm-label">성경 구절 <input type="text" name="bible" class="adm-input" placeholder="예) 말라기 4장 1-2절"></label>
+				<label class="adm-label">본문 <span class="adm-hint">절마다 줄바꿈</span>
+					<textarea name="verse" class="adm-input" rows="6" placeholder="1) …&#10;2) …"></textarea>
+				</label>
+			</fieldset>
+
+			<fieldset class="card">
+				<legend class="adm-legend">예배 순서 <span class="adm-hint">비워두면 '다같이'</span></legend>
+				<div class="adm-grid">
+					<label class="adm-label">기도 <input type="text" name="order.pray" class="adm-input"></label>
+					<label class="adm-label">성경봉독 · 소식 <input type="text" name="order.social" class="adm-input"></label>
+					<label class="adm-label">설교 · 봉헌기도 <input type="text" name="order.sermon" class="adm-input"></label>
+					<label class="adm-label">봉헌 <input type="text" name="order.offer" class="adm-input"></label>
+					<label class="adm-label">경배와 찬양 <input type="text" name="order.praise" class="adm-input"></label>
+					<label class="adm-label">결단의 찬양 · 기도 <input type="text" name="order.commit" class="adm-input"></label>
+					<label class="adm-label">파송찬양 <input type="text" name="order.send" class="adm-input"></label>
+				</div>
+			</fieldset>
+
+			<fieldset class="card">
+				<legend class="adm-legend">청소년부 소식</legend>
+				<ol id="noticeEdit" class="adm-notices"></ol>
+				<button type="button" id="btnAddNotice" class="adm-btn adm-btn-block">+ 소식 추가</button>
+			</fieldset>
+
+			<fieldset class="card">
+				<legend class="adm-legend">다음주 예배 위원</legend>
+				<label class="adm-label">다음주 날짜 <input type="date" name="next.date" class="adm-input"></label>
+				<div class="adm-grid">
+					<label class="adm-label">사회 <input type="text" name="next.social" class="adm-input"></label>
+					<label class="adm-label">기도 <input type="text" name="next.pray" class="adm-input"></label>
+					<label class="adm-label">헌금 <input type="text" name="next.offer" class="adm-input"></label>
+				</div>
+			</fieldset>
+
+			<div class="adm-btns adm-form-btns">
+				<button type="button" id="btnCancel" class="adm-btn">취소</button>
+				<button type="submit" id="btnSave" class="adm-btn adm-btn-primary">저장</button>
+			</div>
+		</form>
+	</section>
+
+	<div id="toast" class="adm-toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="../resource/js/admin.js"></script>
+</body>
+</html>

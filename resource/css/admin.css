@@ -1,0 +1,107 @@
+@charset "UTF-8";
+/* 주보 관리 페이지 (sub/admin.html) 전용 */
+
+.adm { padding-bottom: 8rem; }
+.adm [hidden] { display: none !important; }
+.adm *, .adm *::before, .adm *::after { box-sizing: border-box; }
+.adm-grid > * { min-width: 0; }
+.adm section { margin-top: 1.6rem; }
+.adm-head { margin-top: 2.4rem; }
+
+.adm-h2 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.025em; }
+.adm-count { color: #8a8a8e; font-size: 1.4rem; font-weight: 500; }
+.adm-desc { margin-top: 0.8rem; color: #545456; font-size: 1.3rem; line-height: 1.6; }
+.adm-help { margin: 0.8rem 0 1.2rem; color: #6b6b70; font-size: 1.2rem; line-height: 1.6; }
+.adm-hint { margin-left: 0.4rem; color: #8a8a8e; font-size: 1.2rem; font-weight: 400; }
+
+/* 연결 상태 */
+.adm-conn { padding: 1.6rem 2rem; }
+.adm-conn-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.adm-badge { padding: 0.4rem 1rem; border-radius: 99rem; background: #eee; color: #545456; font-size: 1.3rem; font-weight: 600; }
+.adm-badge.is-github { background: #e3f6ea; color: #17733b; }
+.adm-badge.is-local { background: #fff1de; color: #8a4b00; }
+.adm-badge.is-error { background: #fde8e8; color: #b42318; }
+.adm-link { color: #c25d00; font-size: 1.3rem; font-weight: 600; text-decoration: underline; background: none; border: 0; cursor: pointer; }
+.adm-token { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid #eee; }
+
+/* 버튼 */
+.adm-btns { display: flex; gap: 0.8rem; }
+.adm-btn {
+	display: inline-flex; align-items: center; justify-content: center;
+	min-height: 4.4rem; padding: 0 1.6rem;
+	border: 1px solid #ddd; border-radius: 1.2rem; background: #fff;
+	color: #333; font-size: 1.4rem; font-weight: 600; cursor: pointer;
+	transition: background 0.15s, opacity 0.15s;
+}
+.adm-btn:hover { background: #f6f6f7; }
+.adm-btn:disabled { opacity: 0.5; cursor: default; }
+.adm-btn-primary { border-color: #ff9a4d; background: #ff9a4d; color: #fff; }
+.adm-btn-primary:hover { background: #f28a3b; }
+.adm-btn-danger { border-color: #f3c2c2; color: #b42318; }
+.adm-btn-danger:hover { background: #fdf1f1; }
+.adm-btn-sm { min-height: 3.6rem; padding: 0 1.2rem; font-size: 1.3rem; border-radius: 1rem; }
+.adm-btn-block { width: 100%; margin-top: 1.2rem; }
+
+/* 목록 */
+.adm-list-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
+.adm-list { display: flex; flex-direction: column; gap: 0.8rem; }
+.adm-item {
+	display: flex; align-items: center; gap: 1.2rem;
+	padding: 1.4rem 1.6rem; border-radius: 1.4rem; background: #fff;
+	box-shadow: 0 0.4rem 1.6rem rgba(0, 0, 0, 0.04);
+}
+.adm-item-main { flex: 1; min-width: 0; }
+.adm-item-date { color: #8a8a8e; font-size: 1.3rem; }
+.adm-item-title { overflow: hidden; margin-top: 0.2rem; font-size: 1.6rem; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.adm-item-btns { display: flex; flex-shrink: 0; gap: 0.6rem; }
+.adm-item.is-latest .adm-item-date::after { content: "현재 메인"; margin-left: 0.6rem; padding: 0.1rem 0.6rem; border-radius: 0.6rem; background: #ffe6c7; color: #8a4b00; font-size: 1.1rem; font-weight: 600; }
+.adm-empty { padding: 3rem 0; color: #8a8a8e; font-size: 1.4rem; text-align: center; }
+
+/* 폼 */
+.adm-form { display: flex; flex-direction: column; gap: 1.6rem; }
+.adm-form fieldset { display: flex; flex-direction: column; gap: 1.2rem; margin: 0; border: 0; }
+.adm-legend { float: left; width: 100%; margin-bottom: 0.4rem; color: #c25d00; font-size: 1.4rem; font-weight: 700; }
+.adm-legend + * { clear: both; }
+.adm-label { display: flex; flex-direction: column; gap: 0.6rem; color: #333; font-size: 1.3rem; font-weight: 600; }
+.adm-input {
+	width: 100%; padding: 1.1rem 1.2rem;
+	border: 1px solid #ddd; border-radius: 1rem; background: #fafafa;
+	color: #111; font: inherit; font-size: 1.5rem; font-weight: 400; line-height: 1.5;
+}
+.adm-input:focus { outline: 2px solid #ffb88c; outline-offset: 0; border-color: #ffb88c; background: #fff; }
+.adm-input.is-invalid { border-color: #e5484d; background: #fff6f6; }
+textarea.adm-input { resize: vertical; }
+.adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+.adm-notices { display: flex; flex-direction: column; gap: 0.8rem; }
+.adm-notice { display: flex; align-items: stretch; gap: 0.6rem; }
+/* 높이 = 오른쪽 버튼 영역 (2.4rem × 3 + 간격 0.2rem × 2) */
+.adm-notice textarea { flex: 1; min-height: 7.6rem; resize: none; }
+.adm-notice-btns { display: flex; flex-direction: column; gap: 0.2rem; }
+.adm-icon-btn { width: 3.2rem; height: 2.4rem; border: 0; border-radius: 0.6rem; background: #f2f2f3; color: #545456; font-size: 1.2rem; cursor: pointer; }
+.adm-icon-btn:hover { background: #e6e6e8; }
+.adm-icon-btn.is-del { color: #b42318; }
+
+.adm-form-btns {
+	position: sticky; bottom: 0; z-index: 5;
+	margin: 0 -1.6rem; padding: 1.2rem 1.6rem calc(1.2rem + env(safe-area-inset-bottom));
+	background: linear-gradient(to top, #f4f5f9 75%, rgba(244, 245, 249, 0));
+}
+.adm-form-btns .adm-btn { flex: 1; }
+
+/* 토스트 */
+.adm-toast {
+	position: fixed; left: 50%; bottom: 2.4rem; z-index: 20;
+	max-width: calc(100% - 3.2rem); padding: 1.2rem 1.8rem; border-radius: 1.2rem;
+	background: rgba(30, 30, 32, 0.92); color: #fff; font-size: 1.4rem; line-height: 1.5;
+	transform: translate(-50%, 2rem); opacity: 0; pointer-events: none; transition: 0.2s;
+}
+.adm-toast.show { transform: translate(-50%, 0); opacity: 1; }
+.adm-toast.is-error { background: #b42318; }
+
+@media (max-width: 400px) {
+	.adm-grid { grid-template-columns: 1fr; }
+	.adm-item { flex-wrap: wrap; }
+	.adm-item-btns { width: 100%; }
+	.adm-item-btns .adm-btn { flex: 1; }
+}
