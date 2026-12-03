@@ -84,7 +84,9 @@ a {
 	color: inherit;
 	text-decoration: none;
 	cursor: pointer;
+	-webkit-tap-highlight-color: transparent; /* 모바일 클릭시 하이라이트 제거 */
 }
+a:focus:not(:focus-visible) { outline: none;}
 a:hover,
 a:focus,
 a:active {
