@@ -7,14 +7,44 @@ if (!date) {
   location.href = "./list.html";
 }
 
-// DB에서 해당 날짜 주보 불러오기 (db.js)
-fetchWeek(date)
-  .then(week => {
-    if (!week) {
-      alert("해당 날짜의 주보를 찾을 수 없습니다.");
-      return;
-    }
+/* =====================
+   해당 날짜 주보 표시 (db.js)
+   1) 스크립트가 읽히자마자 요청 시작 (화면 준비를 기다리지 않음)
+   2) 전에 본 적 있는 주보면 화면 준비 즉시 저장본을 먼저 표시
+   3) 새 데이터가 오면 다시 그리고 저장
+===================== */
+const VIEW_CACHE_KEY = "hgnn:week:" + date;
+const weekRequest = date ? fetchWeek(date) : null;
 
+function onDomReady(fn) {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+  else fn();
+}
+
+onDomReady(() => {
+  if (!weekRequest) return;
+
+  try {
+    const cached = JSON.parse(localStorage.getItem(VIEW_CACHE_KEY));
+    if (cached) renderWeek(cached);
+  } catch (e) { /* 저장된 값이 깨졌으면 무시 */ }
+
+  weekRequest
+    .then(week => {
+      if (!week) {
+        try { localStorage.removeItem(VIEW_CACHE_KEY); } catch (e) {}
+        alert("해당 날짜의 주보를 찾을 수 없습니다.");
+        return;
+      }
+      renderWeek(week);
+      try { localStorage.setItem(VIEW_CACHE_KEY, JSON.stringify(week)); } catch (e) {}
+    })
+    .catch(err => {
+      console.error("주보 불러오기 실패:", err);
+    });
+});
+
+function renderWeek(week) {
     /* ===== 상단 ===== */
     document.getElementById("weekDate").textContent = format(date);
     document.getElementById("sermonTitle").textContent = week.title;
@@ -33,10 +63,7 @@ fetchWeek(date)
 
     /* ===== 다음주 ===== */
     renderNext(week.next);
-  })
-  .catch(err => {
-    console.error("주보 불러오기 실패:", err);
-  });
+}
 
 
 /* =====================
