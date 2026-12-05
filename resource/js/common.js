@@ -1,12 +1,34 @@
 
-// 항상 최신 주보 표시 (db.js)
-fetchLatestWeek()
-  .then(current => {
-    if (current) renderMain(current);
-  })
-  .catch(err => {
-    console.error('주보 불러오기 실패:', err);
-  });
+/* =====================
+   최신 주보 표시 (db.js)
+   1) 스크립트가 읽히자마자 요청 시작 (화면 준비를 기다리지 않음)
+   2) 지난 방문 때 저장해 둔 주보가 있으면 화면 준비 즉시 먼저 표시
+   3) 새 데이터가 오면 다시 그리고 저장
+===================== */
+const LATEST_CACHE_KEY = 'hgnn:latestWeek';
+const latestWeekRequest = fetchLatestWeek();
+
+function onDomReady(fn) {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+  else fn();
+}
+
+onDomReady(() => {
+  try {
+    const cached = JSON.parse(localStorage.getItem(LATEST_CACHE_KEY));
+    if (cached) renderMain(cached);
+  } catch (e) { /* 저장된 값이 깨졌으면 무시 */ }
+
+  latestWeekRequest
+    .then(current => {
+      if (!current) return;
+      renderMain(current);
+      try { localStorage.setItem(LATEST_CACHE_KEY, JSON.stringify(current)); } catch (e) {}
+    })
+    .catch(err => {
+      console.error('주보 불러오기 실패:', err);
+    });
+});
 
 function format(dateStr) {
   const d = new Date(dateStr);

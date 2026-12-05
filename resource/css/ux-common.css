@@ -1,5 +1,5 @@
 @charset "UTF-8";
-@import 'font.css';
+/* 폰트(Pretendard GOV)는 각 HTML 에서 <link> 로 직접 불러옴 — @import 연쇄 로딩은 첫 화면을 늦춤 */
 /* reset.css - 기본 브라우저 스타일 초기화 */
 html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,

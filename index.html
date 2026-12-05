@@ -13,13 +13,18 @@
 
 <link rel="icon" type="image/x-icon" href="./favicon.ico">
 
-<!-- css -->
-<link rel="stylesheet" href="./resource/css/ux-common.css">
-<link rel="stylesheet" href="./resource/css/style.css">
+<!-- 미리 연결 (DB, 폰트 CDN) -->
+<link rel="preconnect" href="https://bzdlyfjumnalkxruvgvl.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-<!-- js -->
+<!-- js : CSS 보다 먼저 두어야 CSS 로딩을 기다리지 않고 주보 요청을 바로 시작함 -->
 <script type="text/javascript" src="./resource/js/db.js"></script>
 <script type="text/javascript" src="./resource/js/common.js"></script>
+
+<!-- css -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css">
+<link rel="stylesheet" href="./resource/css/ux-common.css">
+<link rel="stylesheet" href="./resource/css/style.css">
 
 </head>
 <body>
