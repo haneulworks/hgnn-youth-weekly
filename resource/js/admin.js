@@ -1,5 +1,5 @@
 /* =========================================================
-   주보 관리 (sub/admin.html)
+   주보 관리 (admin/index.html)
    - 목록 보기: 누구나 (Supabase weeks 테이블)
    - 등록 / 수정 / 삭제: 관리자 계정으로 로그인한 경우만
      (권한은 DB 의 RLS 정책이 최종적으로 막음 → supabase/schema.sql)
@@ -52,8 +52,17 @@ async function fetchAllWeeks() {
 }
 
 async function refresh() {
-  state.weeks = await fetchAllWeeks();
+  setWeeks(await fetchAllWeeks());
   renderList();
+}
+
+// 목록 저장 + 날짜·제목만 브라우저에 저장 (지난 주보 목록 페이지와 같은 저장본을 함께 씀)
+const LIST_CACHE_KEY = 'hgnn:weekList';
+function setWeeks(weeks) {
+  state.weeks = weeks;
+  try {
+    localStorage.setItem(LIST_CACHE_KEY, JSON.stringify(weeks.map((w) => ({ date: w.date, title: w.title }))));
+  } catch (e) {}
 }
 
 /* =====================
@@ -61,11 +70,19 @@ async function refresh() {
 ===================== */
 async function load() {
   setMode('loading');
+  // 저장해 둔 목록이 있으면 먼저 보여줌 (수정·삭제 버튼은 최신 목록과 권한 확인이 끝난 뒤에 나옴)
+  try {
+    const cached = JSON.parse(localStorage.getItem(LIST_CACHE_KEY));
+    if (Array.isArray(cached)) state.weeks = cached;
+  } catch (e) {}
   renderList();
   try {
-    const [{ data: { session } }, weeks] = await Promise.all([sb.auth.getSession(), fetchAllWeeks()]);
-    state.weeks = weeks;
-    await applySession(session);
+    // admin/index.html <head> 에서 미리 시작한 목록 요청을 그대로 사용
+    const weeksRequest = typeof adminWeeksPrefetch !== 'undefined' ? adminWeeksPrefetch : fetchAllWeeks();
+    const { data: { session } } = await sb.auth.getSession();
+    // 목록 받기와 관리자 확인을 동시에 진행
+    const [weeks] = await Promise.all([weeksRequest, applySession(session)]);
+    setWeeks(weeks);
   } catch (err) {
     console.error(err);
     setMode('error', err.message);
@@ -174,7 +191,7 @@ function renderList() {
 
     const main = document.createElement('a');
     main.className = 'adm-item-main';
-    main.href = `./view.html?date=${encodeURIComponent(w.date)}`;
+    main.href = `../sub/view.html?date=${encodeURIComponent(w.date)}`;
     main.target = '_blank';
     main.rel = 'noopener';
     main.title = '주보 미리보기 (새 창)';

@@ -11,6 +11,13 @@
 <link rel="preconnect" href="https://bzdlyfjumnalkxruvgvl.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
+<!-- js : CSS·supabase-js 를 기다리지 않고 주보 목록 요청을 바로 시작 (읽기는 누구나 가능) -->
+<script src="../resource/js/db.js"></script>
+<script>
+	var adminWeeksPrefetch = dbSelectWeeks('select=' + WEEK_COLUMNS + '&order=date.desc');
+	adminWeeksPrefetch.catch(function () {}); // 실패 처리는 admin.js 에서
+</script>
+
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css">
 <link rel="stylesheet" href="../resource/css/ux-common.css">
 <link rel="stylesheet" href="../resource/css/style.css">
@@ -111,7 +118,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../resource/js/db.js"></script>
 <script src="../resource/js/admin.js"></script>
 </body>
 </html>
