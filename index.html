@@ -8,6 +8,7 @@
 <meta property="og:title" content="향기나는교회 청소년부 주보 · 이번 주 말씀" />
 <meta property="og:type" content="website">
 <meta property="og:image" content="./resource/img/og.jpg">
+<!-- <meta property="og:image" content="./resource/img/og_2027.jpg"> -->
 <meta property="og:url" content="https://haneulworks.github.io/hgnn-youth-weekly/">
 <meta property="og:description" content="예수님의 사랑으로 함께 예배드리는 향기나는교회 청소년부 주보입니다." />
 
@@ -31,9 +32,16 @@
 
 <div id="wrap">
 
-	<!-- 2026 비전 -->
+	<!-- 연간 비전 : 한국 시간 2027-01-01 0시부터 2027년 이미지로 자동 변경 -->
 	<section class="vision">
-		<img src="./resource/img/visual.jpg" alt="2026년 청소년부 표어">
+		<img id="visionImg" src="./resource/img/visual.jpg" alt="2026년 청소년부 표어">
+		<script>
+			if (Date.now() >= Date.parse('2027-01-01T00:00:00+09:00')) {
+				var visionImg = document.getElementById('visionImg');
+				visionImg.src = './resource/img/visual_2027.jpg';
+				visionImg.alt = '2027년 청소년부 표어 - 생명이신 하나님을 택하고 하나 되어 살아가는 청소년부';
+			}
+		</script>
 	</section>
 
 	<header class="header">
