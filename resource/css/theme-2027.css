@@ -1,0 +1,158 @@
+@charset "UTF-8";
+/* =========================================================
+   2027 디자인 (빛 + 스카이)
+   - <html class="y2027"> 일 때만 적용됨
+     (각 페이지 <head> 의 스크립트가 한국 시간 2027-01-01 0시부터 붙임)
+   - 미리보기: 주소 뒤에 ?preview=2027 / 끄기: ?preview=off
+========================================================= */
+.y2027 {
+	--ink: #0f2f5a;       /* 제목 */
+	--accent: #1c63b3;    /* 라벨, 버튼 */
+	--sub: #566377;       /* 보조 글자 */
+	--page: #f2f7fc;
+	--line: rgba(60, 60, 67, 0.2);
+	--radius: 2.4rem;
+}
+.y2027 body {
+	background: var(--page);
+	color: #17191f;
+	font-family: -apple-system, 'Apple SD Gothic Neo', 'Pretendard GOV Variable', Pretendard, 'Malgun Gothic', sans-serif;
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+}
+.y2027 #wrap { max-width: 48rem; padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+.y2027 :focus-visible { outline: 3px solid #66b0ff; outline-offset: 2px; }
+
+/* =====================
+   표어 비주얼 (메인)
+===================== */
+.y2027 .vision { display: none; }
+.y2027 .motto {
+	display: block !important; /* 기존 디자인에서는 HTML 의 display: none 으로 숨김 */
+	position: relative; overflow: hidden;
+	margin: 0; padding: 9.4rem 2.4rem 25rem;
+	background: linear-gradient(#8ccbf7, #b3ddfa 55%, #cfe9fc);
+	color: var(--ink);
+}
+.y2027 .motto svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.y2027 .motto p { position: relative; }
+.y2027 .motto-label { font-size: 1.7rem; font-weight: 600; line-height: 1.5; }
+.y2027 .motto-text { margin: 0.8rem 0 1.4rem; font-size: clamp(3.4rem, 10.6vw, 4.6rem); font-weight: 800; line-height: 1.24; letter-spacing: -0.055em; }
+.y2027 .motto-text span { display: block; }
+.y2027 .motto-ref { font-size: 1.5rem; font-weight: 600; line-height: 1.6; letter-spacing: -0.02em; }
+
+.y2027 .motto ~ .header { position: absolute; top: 0; left: 0; right: 0; margin: 0; padding: 2rem 2.4rem 0; color: var(--ink); }
+.y2027 .motto ~ .header .week { color: inherit; font-weight: 600; }
+.y2027 .header { align-items: baseline; gap: 1.2rem; }
+.y2027 .logo { font-size: 1.5rem; font-weight: 700; }
+.y2027 .week { flex: none; font-size: 1.5rem; color: var(--sub); }
+
+/* 스크롤하면 나타나는 상단바 */
+.y2027 .topbar {
+	display: block !important; position: fixed; z-index: 20; top: 0; left: 0; right: 0;
+	padding: calc(1.4rem + env(safe-area-inset-top)) 1.6rem 1.4rem;
+	border-bottom: 1px solid rgba(60, 60, 67, 0.16);
+	background: rgba(249, 251, 253, 0.84);
+	-webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+	font-size: 1.6rem; font-weight: 600; line-height: 1.4; text-align: center;
+	opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.y2027 .topbar.show { opacity: 1; }
+
+/* =====================
+   설교 + 말씀 (한 카드)
+===================== */
+.y2027 .hero {
+	position: relative; margin: 2rem 1.6rem 0; padding: 2.6rem 2.4rem 2.2rem;
+	border-radius: var(--radius) var(--radius) 0 0;
+	background: #fff; box-shadow: none; color: var(--ink);
+}
+.y2027 .motto ~ .hero { margin-top: -4.4rem; }
+.y2027 .hero-label, .y2027 .verse-label { color: var(--accent); font-size: 1.5rem; font-weight: 700; opacity: 1; }
+.y2027 .hero-title { margin: 0.4rem 0 0.6rem; font-size: 3.4rem; font-weight: 800; line-height: 1.22; letter-spacing: -0.05em; text-wrap: balance; }
+.y2027 .hero-preacher { color: var(--sub); font-size: 1.7rem; font-weight: 500; opacity: 1; }
+.y2027 .verse {
+	position: relative; margin: 0 1.6rem; padding: 2rem 2.4rem 2.4rem;
+	border-radius: 0 0 var(--radius) var(--radius);
+	background: #fff; box-shadow: 0 2.4rem 3.2rem -1.4rem rgba(15, 47, 90, 0.18);
+}
+.y2027 .verse::before { content: ""; position: absolute; top: 0; left: 2.4rem; right: 2.4rem; height: 1px; background: var(--line); }
+.y2027 .verse-text { margin: 0.8rem 0 1.2rem; color: #17191f; font-size: 1.9rem; font-weight: 600; line-height: 1.62; letter-spacing: -0.035em; }
+.y2027 .verse-ref { color: var(--sub); font-size: 1.5rem; text-align: left; }
+
+/* =====================
+   목록 (예배 순서 · 소식 · 다음주)
+===================== */
+.y2027 .card { margin-top: 3.6rem; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.y2027 .card h2 { align-items: baseline; margin: 0 0.6rem 1rem; color: var(--ink); font-size: 2.3rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.035em; }
+.y2027 .flow, .y2027 .notice { display: block; padding-left: 2rem; border-radius: var(--radius); background: #fff; }
+.y2027 .flow li {
+	align-items: center; gap: 1.2rem; min-height: 5.4rem; padding: 0.8rem 2rem 0.8rem 0;
+	border-radius: 0; background: none; font-size: 1.7rem;
+}
+.y2027 .flow li + li { border-top: 1px solid var(--line); }
+.y2027 .flow .title { font-weight: 500; }
+.y2027 .flow .title i {
+	width: auto; height: auto; background: none; -webkit-mask-image: none; mask-image: none;
+}
+.y2027 .flow .title i::after { content: "전문 보기"; color: var(--accent); font-size: 1.4rem; font-weight: 600; font-style: normal; }
+.y2027 .flow .who { flex: none; color: var(--sub); font-size: 1.7rem; }
+.y2027 .notice li { display: block; min-height: 0; padding: 1.5rem 2rem 1.5rem 0; border-bottom-color: var(--line); font-size: 1.7rem; line-height: 1.5; }
+.y2027 .next-date { color: var(--sub); font-size: 1.5rem; }
+.y2027 .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.y2027 .grid div { padding: 1.6rem 1.4rem 1.8rem; border-radius: 2rem; background: #fff; }
+.y2027 .grid .title { margin-bottom: 1.6rem; color: var(--accent); font-size: 1.5rem; font-weight: 600; }
+.y2027 .grid .who { font-size: 1.7rem; font-weight: 700; line-height: 1.35; }
+
+/* 사도신경 · 주기도문: 아래에서 올라오는 창 */
+.y2027 .pop-content { align-items: flex-end; background: rgba(0, 0, 0, 0.4); }
+.y2027 .pop-box {
+	width: 100%; max-width: 48rem; max-height: 88vh;
+	padding: 3rem 2.4rem calc(2.4rem + env(safe-area-inset-bottom));
+	border-radius: 2.8rem 2.8rem 0 0; animation: sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.y2027 .pop-box::before { content: ""; position: absolute; top: 0.9rem; left: 50%; width: 3.8rem; height: 0.5rem; margin-left: -1.9rem; border-radius: 0.3rem; background: #c5c9d0; }
+.y2027 .pop-box h3 { color: var(--ink); font-size: 2.6rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.04em; }
+.y2027 .pop-body { font-size: 1.7rem; line-height: 1.75; }
+.y2027 .pop-close { top: 2.2rem; right: 1.8rem; width: 4.4rem; height: 4.4rem; border-radius: 50%; background: #eef2f7; color: #3d4858; font-size: 2.4rem; line-height: 1; }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+
+/* =====================
+   지난 주보 · 공유 버튼
+===================== */
+.y2027 .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 3.6rem 1.6rem 0; }
+.y2027 .actions section { display: contents; }
+.y2027 .actions .btn {
+	flex-direction: column; justify-content: flex-start; gap: 0.9rem; padding: 0; border-radius: 1.2rem;
+	background: none; box-shadow: none; color: #17191f; font-size: 1.4rem; line-height: 1.4; text-align: center;
+}
+.y2027 .actions .btn:hover { transform: none; }
+.y2027 .actions .btn:active { opacity: 0.6; }
+.y2027 .actions .btn img, .y2027 .archive-btn::before { width: 6rem; height: 6rem; padding: 1.7rem; border-radius: 50%; background: #fff; box-sizing: border-box; }
+.y2027 #kakaotalk-sharing-btn img { padding: 1.3rem; background: #fee500; }
+.y2027 .archive-btn::before {
+	content: "";
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317191f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E") center / 2.8rem no-repeat;
+}
+.y2027 .actions .copyText.copied { color: var(--accent); font-weight: 700; }
+.y2027 .to-top { background: var(--accent); box-shadow: 0 0.8rem 1.6rem rgba(28, 99, 179, 0.3); }
+.y2027 .footer { color: var(--sub); font-size: 1.3rem; }
+
+/* =====================
+   지난 주보 (목록 · 상세)
+===================== */
+.y2027 header h1 { color: var(--ink); }
+.y2027 .back-btn { width: 4.4rem; height: 4.4rem; border-radius: 50%; box-shadow: none; color: var(--accent); }
+.y2027 .archive-list { padding-left: 2rem; border-radius: var(--radius); background: #fff; }
+.y2027 .archive-list li { margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.y2027 .archive-list li + li { border-top: 1px solid var(--line); }
+.y2027 .archive-list a { padding: 1.6rem 2rem 1.6rem 0; }
+.y2027 .archive-list .date { margin-bottom: 0.2rem; color: var(--sub); }
+.y2027 .archive-list .title { color: #17191f; font-size: 1.8rem; }
+.y2027 .btn-more, .y2027 .btn-more:hover { border-radius: 99rem; background: var(--accent); box-shadow: none; color: #fff; }
+.y2027 .btn-more .icon-plus { background-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+	.y2027 .pop-box { animation: none; }
+	.y2027 .topbar { transition: none; }
+}

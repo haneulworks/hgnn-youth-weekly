@@ -14,6 +14,19 @@
 
 <link rel="icon" type="image/x-icon" href="./favicon.ico">
 
+<!-- 2027 디자인 : 한국 시간 2027-01-01 0시부터 자동 적용 (미리보기: 주소 뒤에 ?preview=2027, 끄기: ?preview=off) -->
+<script>
+	(function () {
+		var on = Date.now() >= Date.parse('2027-01-01T00:00:00+09:00');
+		try {
+			var preview = new URLSearchParams(location.search).get('preview');
+			if (preview) sessionStorage.setItem('hgnn:preview', preview);
+			if (sessionStorage.getItem('hgnn:preview') === '2027') on = true;
+		} catch (e) {}
+		if (on) document.documentElement.className += ' y2027';
+	})();
+</script>
+
 <!-- 미리 연결 (DB, 폰트 CDN) -->
 <link rel="preconnect" href="https://bzdlyfjumnalkxruvgvl.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -26,22 +39,34 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css">
 <link rel="stylesheet" href="./resource/css/ux-common.css">
 <link rel="stylesheet" href="./resource/css/style.css">
+<link rel="stylesheet" href="./resource/css/theme-2027.css">
 
 </head>
 <body>
 
 <div id="wrap">
 
-	<!-- 연간 비전 : 한국 시간 2027-01-01 0시부터 2027년 이미지로 자동 변경 -->
+	<div class="topbar" aria-hidden="true" style="display: none;">청소년부 Weekly</div>
+
+	<!-- 2026 비전 (2027 디자인에서는 숨김) -->
 	<section class="vision">
-		<img id="visionImg" src="./resource/img/visual.jpg" alt="2026년 청소년부 표어">
-		<script>
-			if (Date.now() >= Date.parse('2027-01-01T00:00:00+09:00')) {
-				var visionImg = document.getElementById('visionImg');
-				visionImg.src = './resource/img/visual_2027.jpg';
-				visionImg.alt = '2027년 청소년부 표어 - 생명이신 하나님을 택하고 하나 되어 살아가는 청소년부';
-			}
-		</script>
+		<img src="./resource/img/visual.jpg" alt="2026년 청소년부 표어">
+	</section>
+
+	<!-- 2027 표어 (2027 디자인에서만 표시) -->
+	<section class="motto" style="display: none;">
+		<svg viewBox="0 0 480 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+			<defs>
+				<linearGradient id="lightCross" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
+				<linearGradient id="lightBeam" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+			</defs>
+			<path d="M480 150L-60 560V720L480 420Z" fill="url(#lightBeam)"/>
+			<path d="M480 0L120 640H330L480 330Z" fill="url(#lightBeam)"/>
+			<path transform="translate(322 402) skewX(-10)" d="M0 0H30V54H88V84H30V260H0V84H-58V54H0Z" fill="url(#lightCross)"/>
+		</svg>
+		<p class="motto-label">2027년 청소년부 표어</p>
+		<p class="motto-text"><span>생명이신</span> <span>하나님을 택하고</span> <span>하나 되어 살아가는</span> <span>청소년부</span></p>
+		<p class="motto-ref">신명기 30장 19-20절 · 에베소서 4장 1-6절</p>
 	</section>
 
 	<header class="header">
@@ -176,6 +201,7 @@
 		</div>
 	</section>
 
+	<div class="actions">
 	<section>
 		<a href="./sub/list.html" class="btn archive-btn">지난 주보 보기</a>
 	</section>
@@ -185,10 +211,12 @@
 		<button type="button" id="kakaotalk-sharing-btn" class="btn btn-full"><img src="./resource/img/icon-kakao.png" alt="카카오톡 아이콘" />카카오톡으로 공유</button>
 		<button type="button" class="btn btn-full copyText" data-copy="https://haneulworks.github.io/hgnn-youth-weekly/"><img src="./resource/img/icon-link.png" alt="링크 아이콘" /> 온라인 주보 링크 복사하기</button>
 	</section>
+	</div>
 
 	<button id="toTop" class="to-top" aria-label="맨 위로 이동"><img src="./resource/img/arrow-up.png" alt="화살표"></button>
 
-	<footer class="footer">Copyright <a href="./admin/" class="footer-admin">©</a> 2026 향기나는교회 청소년부</footer>
+	<footer class="footer">Copyright <a href="./admin/" class="footer-admin">©</a> <span id="footerYear">2026</span> 향기나는교회 청소년부</footer>
+	<script>if (document.documentElement.classList.contains('y2027')) document.getElementById('footerYear').textContent = '2027';</script>
 
 </div>
 

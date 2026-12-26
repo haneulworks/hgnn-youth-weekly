@@ -132,15 +132,28 @@ document.addEventListener('DOMContentLoaded', function () {
       const text = this.dataset.copy || window.location.href;
 
       navigator.clipboard.writeText(text).then(() => {
+        if (this.classList.contains('copied')) return; // 연속으로 눌러도 원래 문구를 잃지 않게
+        const original = this.innerHTML;
         this.classList.add('copied');
-        this.innerText = '주소가 복사되었습니다';
+        this.lastChild.textContent = '주소가 복사되었습니다';
 
         setTimeout(() => {
-          this.innerText = '온라인 주보 주소 복사하기';
+          this.innerHTML = original;
           this.classList.remove('copied');
         }, 1500);
       });
     });
+  }
+
+  /* =====================
+     상단바 (2027 디자인) : 내리면 표시
+  ===================== */
+  const topbar = document.querySelector('.topbar');
+
+  if (topbar) {
+    window.addEventListener('scroll', function () {
+      topbar.classList.toggle('show', window.scrollY > 60);
+    }, { passive: true });
   }
 
   /* =====================
