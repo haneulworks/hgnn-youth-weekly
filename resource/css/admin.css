@@ -184,6 +184,25 @@ textarea.adm-input { display: block; resize: vertical; }
 .adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4) var(--s-3); }
 .adm-grid > * { min-width: 0; }
 
+/* 말씀 입력 도우미 */
+.adm-ref { display: grid; grid-template-columns: 2fr 1.2fr; gap: var(--s-3); }
+.adm-range { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: var(--s-2); }
+.adm-ref > *, .adm-range > * { min-width: 0; }
+.adm-range-dash { line-height: var(--h-ctrl); color: var(--c-sub); font-size: var(--f-md); }
+select.adm-input {
+	padding-right: 3.6rem;        /* 화살표 자리 */
+	-webkit-appearance: none; appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right var(--s-3) center;
+	background-size: 1.6rem;
+	text-overflow: ellipsis;
+}
+.adm-input:disabled { opacity: 0.5; }
+.adm-msg { color: var(--c-sub); font-size: var(--f-sm); line-height: 1.5; }
+.adm-msg.is-ok { color: var(--c-ok); }
+.adm-msg.is-warn { color: var(--c-warn); }
+
 /* 청소년부 소식 */
 .adm-notices { display: flex; flex-direction: column; gap: var(--s-2); }
 .adm-notice { display: flex; align-items: stretch; gap: var(--s-2); }

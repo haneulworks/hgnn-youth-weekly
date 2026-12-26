@@ -72,10 +72,23 @@
 
 			<fieldset class="card">
 				<legend class="adm-legend">오늘의 말씀</legend>
-				<label class="adm-label">성경 구절 <input type="text" name="bible" class="adm-input" placeholder="예) 말라기 4장 1-2절"></label>
-				<label class="adm-label"><span class="adm-label-row">본문 <span class="adm-hint">절마다 줄바꿈</span></span>
+				<div class="adm-ref">
+					<label class="adm-label">성경 <select id="refBook" class="adm-input"><option value="">선택</option></select></label>
+					<label class="adm-label">장 <select id="refChap" class="adm-input"></select></label>
+				</div>
+				<div class="adm-range">
+					<label class="adm-label">시작 절 <input type="number" id="refFrom" class="adm-input" min="1" max="176" inputmode="numeric"></label>
+					<span class="adm-range-dash" aria-hidden="true">~</span>
+					<label class="adm-label">끝 절 <input type="number" id="refTo" class="adm-input" min="1" max="176" inputmode="numeric" placeholder="한 절이면 비움"></label>
+				</div>
+				<label class="adm-label"><span class="adm-label-row">성경 구절 <span class="adm-hint">자동 입력, 직접 수정도 가능</span></span>
+					<input type="text" name="bible" class="adm-input" placeholder="예) 말라기 4장 1-2절">
+				</label>
+				<a id="refLink" class="adm-btn adm-btn-primary adm-btn-block" target="_blank" rel="noopener" hidden></a>
+				<label class="adm-label"><span class="adm-label-row">본문 <span class="adm-hint">복사한 본문을 붙여넣으면 자동 정리</span></span>
 					<textarea name="verse" class="adm-input" rows="6" placeholder="1) …&#10;2) …"></textarea>
 				</label>
+				<p id="verseMsg" class="adm-msg" role="status" hidden></p>
 			</fieldset>
 
 			<fieldset class="card">
@@ -118,6 +131,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../resource/js/verse-helper.js"></script>
 <script src="../resource/js/admin.js"></script>
 </body>
 </html>

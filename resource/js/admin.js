@@ -289,6 +289,7 @@ function fillForm(w) {
   f.preacher.value = w.preacher || '';
   f.bible.value = w.bible || '';
   f.verse.value = w.verse || '';
+  verseHelper.sync(); // 저장된 성경 구절에 맞춰 선택칸 표시
   ORDER_FIELDS.forEach((k) => { f[`order.${k}`].value = (w.order && w.order[k]) || ''; });
   f['next.date'].value = (w.next && w.next.date) || '';
   NEXT_FIELDS.forEach((k) => { f[`next.${k}`].value = (w.next && w.next.members && w.next.members[k]) || ''; });
