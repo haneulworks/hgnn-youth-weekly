@@ -7,18 +7,11 @@
 
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
 
-<!-- 2027 디자인 : 한국 시간 2027-01-01 0시부터 자동 적용 (미리보기: 주소 뒤에 ?preview=2027, 끄기: ?preview=off) -->
+<!-- 2027 디자인 : 2027년 주보부터 적용, 2026년까지의 주보는 언제 보더라도 기존 디자인으로 표시 -->
 <script>
 	(function () {
-		var on = Date.now() >= Date.parse('2027-01-01T00:00:00+09:00');
-		try {
-			var preview = new URLSearchParams(location.search).get('preview');
-			if (preview) sessionStorage.setItem('hgnn:preview', preview);
-			if (sessionStorage.getItem('hgnn:preview') === '2027') on = true;
-		} catch (e) {}
-		// 2026년까지의 주보는 언제 보더라도 기존 디자인으로 표시
 		var weekDate = (location.search.match(/[?&]date=([^&]*)/) || [])[1] || '';
-		if (on && weekDate >= '2027-01-01') document.documentElement.className += ' y2027';
+		if (weekDate >= '2027-01-01') document.documentElement.className += ' y2027';
 	})();
 </script>
 
