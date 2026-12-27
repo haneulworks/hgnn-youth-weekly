@@ -16,7 +16,9 @@
 			if (preview) sessionStorage.setItem('hgnn:preview', preview);
 			if (sessionStorage.getItem('hgnn:preview') === '2027') on = true;
 		} catch (e) {}
-		if (on) document.documentElement.className += ' y2027';
+		// 2026년까지의 주보는 언제 보더라도 기존 디자인으로 표시
+		var weekDate = (location.search.match(/[?&]date=([^&]*)/) || [])[1] || '';
+		if (on && weekDate >= '2027-01-01') document.documentElement.className += ' y2027';
 	})();
 </script>
 
