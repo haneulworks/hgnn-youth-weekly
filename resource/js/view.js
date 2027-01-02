@@ -23,6 +23,7 @@ function onDomReady(fn) {
 
 onDomReady(() => {
   if (!weekRequest) return;
+  if (date < '2027-01-01') useOldOrder();
 
   try {
     const cached = JSON.parse(localStorage.getItem(VIEW_CACHE_KEY));
@@ -69,6 +70,15 @@ function renderWeek(week) {
 /* =====================
    예배 순서
 ===================== */
+// 2026년까지의 예배 순서 : 봉헌 · 봉헌 기도가 결단의 찬양 뒤에 있고, 파송찬양이 있음
+function useOldOrder() {
+  document.getElementById('orderCommit').after(
+    document.getElementById('orderOffer'),
+    document.getElementById('orderOfferPray')
+  );
+  document.getElementById('orderSend').style.display = '';
+}
+
 function renderOrder(order) {
   document.querySelectorAll('#orderList .who').forEach(el => {
     const key = el.dataset.key;
