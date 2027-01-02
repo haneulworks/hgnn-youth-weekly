@@ -88,6 +88,15 @@ function renderNext(next) {
     const value = next.members[key];
 
     el.textContent = value && value.trim() ? value : '-';
+
+    // "이름 직분" 이면 직분을 따로 감쌈 (2027 디자인에서 두 줄로 표시)
+    const parts = el.textContent.trim().split(/\s+/);
+    if (parts.length === 2) {
+      const role = document.createElement('span');
+      role.className = 'role';
+      role.textContent = parts[1];
+      el.replaceChildren(parts[0] + ' ', role);
+    }
   });
 }
 

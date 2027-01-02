@@ -98,10 +98,12 @@
 .y2027 .flow .who { flex: none; color: var(--sub); font-size: 1.7rem; }
 .y2027 .notice li { display: block; min-height: 0; padding: 1.5rem 2rem 1.5rem 0; border-bottom-color: var(--line); font-size: 1.7rem; line-height: 1.5; }
 .y2027 .next-date { color: var(--sub); font-size: 1.5rem; }
+/* 다음주 예배 위원 : 이름과 직분을 항상 두 줄로 */
 .y2027 .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .y2027 .grid div { padding: 1.6rem 1.4rem 1.8rem; border-radius: 2rem; background: #fff; }
-.y2027 .grid .title { margin-bottom: 1.6rem; color: var(--accent); font-size: 1.5rem; font-weight: 600; }
+.y2027 .grid .title { margin-bottom: 1.2rem; color: var(--accent); font-size: 1.5rem; font-weight: 600; }
 .y2027 .grid .who { font-size: 1.7rem; font-weight: 700; line-height: 1.35; }
+.y2027 .grid .role { display: block; margin-top: 0.2rem; color: var(--sub); font-size: 1.5rem; font-weight: 500; }
 
 /* 사도신경 · 주기도문: 아래에서 올라오는 창 */
 .y2027 .pop-content { align-items: flex-end; background: rgba(0, 0, 0, 0.4); }
